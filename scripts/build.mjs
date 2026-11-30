@@ -374,6 +374,19 @@ ${SERVICES.map(s => `- ${s.name}: ${SITE}/${SLUG[s.id]}/`).join("\n")}
   const old = (await readdir(new URL("assets/", pub))).filter(f => /^(app|status|l\.[a-z-]+)\.[0-9a-f]+\.(js|css)$/.test(f) && !files["assets/" + f]);
   if (check && old.length) stale.push(...old.map(f => f + " (old)"));
   else for (const f of old) await rm(new URL("assets/" + f, pub));
+  // A page nobody generates any more: a service dropped from services.mjs used to leave its directory in public/, and
+  // the deploy kept serving a check that no longer runs. Remove the whole directory so the URL falls through to the
+  // shell's 404 (2026-11-30).
+  const ghosts = [];
+  async function findPages(dir, base = "") {
+    for (const e of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
+      if (e.isDirectory()) await findPages(new URL(e.name + "/", dir), base + e.name + "/");
+      else if (e.name === "index.html" && !files[base + "index.html"]) ghosts.push(base);
+    }
+  }
+  await findPages(pub);
+  if (check && ghosts.length) stale.push(...ghosts.map(d => d + "index.html (page not generated)"));
+  else for (const d of ghosts) if (d) await rm(new URL(d, pub), { recursive: true, force: true });
   return { stale, pages: pages.filter(p => !p.shared).length, sizes: { html: Math.max(...pages.map(p => p.html.length)), js: js.length, css: css.length } };
 }
 

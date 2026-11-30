@@ -85,6 +85,12 @@ additions go at the end of each section.
   in the message. Anything else is unknown. (2026-11-04)
 - **Mola TV, Optus Sport**: removed; their domains no longer resolve. The hourly check found it on its first run with
   them. (2026-11-04)
+- **A page the build no longer generates is removed from `public/`.** (2026-11-30) Removing those two services left
+  their twenty page directories in the committed output, so the deploy kept serving checks that no longer run. The build
+  now walks `public/` after writing and deletes any `index.html` whose path it did not generate (with its directory),
+  leaving the URL to the shell's 404; a test compares the two sets in both directions so the next removal cannot
+  leave one behind. No 301: those services are not coming back, and sending visitors to a category page would suggest
+  there is still an entry.
 - **Not included**: Sora (the app closed in 2026), PlayStation Store (not region-locked), Midjourney (its pages refuse
   other sites); checks that need a third party's embedded API keys or that submit sign-up forms. The full list, with a
   reason for each, is in coverage.md. (2026-11-04)
