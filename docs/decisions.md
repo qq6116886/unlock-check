@@ -156,6 +156,16 @@ additions go at the end of each section.
   answer now says "our server in Tokyo" and "this site's name server" in all ten languages. `test/hosts.test.mjs`
   scans the i18n files, every built page, the README and llms.txt for them; the code that builds those requests
   keeps the real addresses.
+- **A service page's description is built from the page's data.** (2026-11-30) Bing Webmaster reported fifteen pages whose
+  description was 60–95 characters, too short to say who the page is for. One sentence with the service's name swapped no
+  longer does: `scripts/build.mjs` picks one of four templates by what the check reads (its own region API, its edge, the
+  redirect hops, or the guess) and fills a clause from the country list the service publishes (one country, a list, a
+  refusal list, or none), so pages differ in what they promise, not just in the name. The length targets (Chinese 75–85
+  characters, English 150–160) are search engines' guidance, not a spec: the service name and country list move the count
+  by ~30, so the median sits on the band and the ends spill a few characters rather than branching the sentence by length
+  (same ruling as the AS pages' descriptions, 2026-11-30). Measured after the build: zh-CN 75–92, zh-TW 75–93, ja 81–119,
+  ko 92–129, en 150–183; every flagged page is 75–84 and `status/` and `ai/` are written on their own, not from a service
+  template.
 
 ## Embedded in the checkup
 

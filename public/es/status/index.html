@@ -5,7 +5,7 @@
 <script>(function(){var d=document.documentElement,th=null,s=null;try{th=localStorage.getItem("unlock:theme");s=localStorage.getItem("unlock:lang")}catch(e){}if(th==="light"||th==="dark")d.setAttribute("data-theme",th);if(!d.hasAttribute("data-root"))return;var P=JSON.parse(d.getAttribute("data-paths")||"{}"),l=null;try{var q=new URLSearchParams(location.search).get("lang");if(P[q])l=q}catch(e){}if(!l&&P[s])l=s;for(var ls=navigator.languages||[navigator.language||"en"],i=0;!l&&!s&&i<ls.length;i++){var x=String(ls[i]).toLowerCase(),b=x.split("-")[0];l=b==="zh"?(/tw|hk|mo|hant/.test(x)?"zh-TW":"zh-CN"):P[b]?b:null}if(l&&l!==d.lang)location.replace(P[l]+location.hash)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Estado de las pruebas: cada prueba de desbloqueo, comprobada cada hora desde Tokio · Prueba de desbloqueo de streaming e IA</title>
-<meta name="description" content="Si cada prueba de streaming e IA de este sitio sigue funcionando: el servidor de 1ms.dog en Tokio las ejecuta todas cada hora, igual que la página. Las últimas 24 horas, la última semana y cada fallo.">
+<meta name="description" content="Si cada prueba de streaming e IA de este sitio sigue funcionando: un servidor en Tokio las ejecuta todas cada hora, igual que la página. Las últimas 24 horas, la semana y cada fallo, con el motivo.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
@@ -26,7 +26,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1ms.dog">
 <meta property="og:title" content="Estado de las pruebas: cada prueba de desbloqueo, comprobada cada hora desde Tokio · Prueba de desbloqueo de streaming e IA">
-<meta property="og:description" content="Si cada prueba de streaming e IA de este sitio sigue funcionando: el servidor de 1ms.dog en Tokio las ejecuta todas cada hora, igual que la página. Las últimas 24 horas, la última semana y cada fallo.">
+<meta property="og:description" content="Si cada prueba de streaming e IA de este sitio sigue funcionando: un servidor en Tokio las ejecuta todas cada hora, igual que la página. Las últimas 24 horas, la semana y cada fallo, con el motivo.">
 <meta property="og:url" content="https://unlock.1ms.dog/es/status/">
 <meta property="og:locale" content="es_ES">
 <meta property="og:image" content="https://unlock.1ms.dog/og/es.png">
@@ -102,7 +102,7 @@
   </div>
 </div>
 <script type="application/json" id="data">{"lang":"es","paths":{"en":"/status/","zh-CN":"/zh-cn/status/","zh-TW":"/zh-tw/status/","ja":"/ja/status/","ko":"/ko/status/","es":"/es/status/","fr":"/fr/status/","de":"/de/status/","pt":"/pt/status/","ru":"/ru/status/"},"home":{"en":"/","zh-CN":"/zh-cn/","zh-TW":"/zh-tw/","ja":"/ja/","ko":"/ko/","es":"/es/","fr":"/fr/","de":"/de/","pt":"/pt/","ru":"/ru/"},"egressPath":"/es/","scope":null,"one":null}</script>
-<script src="/assets/l.es.1338dd3ed2.js"></script>
+<script src="/assets/l.es.7e33dfdff6.js"></script>
 <script src="/assets/status.76b0d031ff.js" defer></script>
 </body>
 </html>

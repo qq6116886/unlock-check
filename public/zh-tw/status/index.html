@@ -5,7 +5,7 @@
 <script>(function(){var d=document.documentElement,th=null,s=null;try{th=localStorage.getItem("unlock:theme");s=localStorage.getItem("unlock:lang")}catch(e){}if(th==="light"||th==="dark")d.setAttribute("data-theme",th);if(!d.hasAttribute("data-root"))return;var P=JSON.parse(d.getAttribute("data-paths")||"{}"),l=null;try{var q=new URLSearchParams(location.search).get("lang");if(P[q])l=q}catch(e){}if(!l&&P[s])l=s;for(var ls=navigator.languages||[navigator.language||"en"],i=0;!l&&!s&&i<ls.length;i++){var x=String(ls[i]).toLowerCase(),b=x.split("-")[0];l=b==="zh"?(/tw|hk|mo|hant/.test(x)?"zh-TW":"zh-CN"):P[b]?b:null}if(l&&l!==d.lang)location.replace(P[l]+location.hash)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>檢測狀態：東京伺服器每小時自檢每一項解鎖檢測 · 串流/AI 解鎖檢測</title>
-<meta name="description" content="本站每一項串流和 AI 檢測現在還能不能用：1ms.dog 的東京伺服器每小時按頁面完全相同的方式跑一遍。最近 24 小時、最近 7 天，以及每一次異常。">
+<meta name="description" content="本站的串流和 AI 檢測現在還能不能用：東京的伺服器每小時按頁面的方式全部跑一遍，這裡列出最近 24 小時、最近 7 天和每一次異常，也說明某項檢測為什麼可能失靈。">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
@@ -26,7 +26,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1ms.dog">
 <meta property="og:title" content="檢測狀態：東京伺服器每小時自檢每一項解鎖檢測 · 串流/AI 解鎖檢測">
-<meta property="og:description" content="本站每一項串流和 AI 檢測現在還能不能用：1ms.dog 的東京伺服器每小時按頁面完全相同的方式跑一遍。最近 24 小時、最近 7 天，以及每一次異常。">
+<meta property="og:description" content="本站的串流和 AI 檢測現在還能不能用：東京的伺服器每小時按頁面的方式全部跑一遍，這裡列出最近 24 小時、最近 7 天和每一次異常，也說明某項檢測為什麼可能失靈。">
 <meta property="og:url" content="https://unlock.1ms.dog/zh-tw/status/">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://unlock.1ms.dog/og/zh-tw.png">
@@ -102,7 +102,7 @@
   </div>
 </div>
 <script type="application/json" id="data">{"lang":"zh-TW","paths":{"en":"/status/","zh-CN":"/zh-cn/status/","zh-TW":"/zh-tw/status/","ja":"/ja/status/","ko":"/ko/status/","es":"/es/status/","fr":"/fr/status/","de":"/de/status/","pt":"/pt/status/","ru":"/ru/status/"},"home":{"en":"/","zh-CN":"/zh-cn/","zh-TW":"/zh-tw/","ja":"/ja/","ko":"/ko/","es":"/es/","fr":"/fr/","de":"/de/","pt":"/pt/","ru":"/ru/"},"egressPath":"/zh-tw/","scope":null,"one":null}</script>
-<script src="/assets/l.zh-tw.9466755639.js"></script>
+<script src="/assets/l.zh-tw.e36d0af34e.js"></script>
 <script src="/assets/status.76b0d031ff.js" defer></script>
 </body>
 </html>

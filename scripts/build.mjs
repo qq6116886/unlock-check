@@ -151,10 +151,21 @@ export async function build({ check = false } = {}) {
       return out;
     };
     const general = T("faq").map(([q, a]) => [q, esc(a)]);
+    // A service's meta description says what the check reads, who it is for and what a verdict means, so the pages are
+    // not one sentence with the name swapped. It is built from the page's own data: the signal the check reads, and the
+    // country list the service publishes (a single country, a published list, its refusal list, or none at all).
+    // Bing Webmaster also drops a description of 60–70 characters as too short (2026-11-30).
+    const svcKind = s => s.probe.api || s.probe.jsonp ? "api" : s.probe.trace ? "edge" : s.probe.netflix || s.probe.hops ? "hops" : "guess";
+    const svcDesc = s => {
+      const w = s.only ? fill(T("svc_w_only"), { c: names(lang, s.only)[0] })
+        : s.allow ? fill(T("svc_w_allow"), { n: s.allow.split(" ").length })
+          : s.deny ? T("svc_w_deny") : T("svc_w_none");
+      return fill(T("svc_desc_" + svcKind(s)), { name: s.name, w });
+    };
 
     for (const p of pageIds()) {
       const sub = subOf(p), s = p && p.svc ? SV(p.svc) : null, C = p && p.cat ? T("cat_" + p.cat) : null;
-      const v = s ? { title: fill(T("svc_title"), { name: s.name }), desc: fill(T("svc_desc"), { name: s.name }), h1: fill(T("svc_h1"), { name: s.name }),
+      const v = s ? { title: fill(T("svc_title"), { name: s.name }), desc: svcDesc(s), h1: fill(T("svc_h1"), { name: s.name }),
           intro: fill(T("svc_intro"), { name: s.name }), kw: fill(T("svc_kw"), { name: s.name }) + (alias(s.id) ? ", " + alias(s.id) : ""), faq: [...svcFaq(s), ...general] }
         : C ? { title: C.title, desc: C.desc, h1: C.h1, intro: C.intro, kw: C.kw, faq: general }
           : { title: T("name") + " · " + T("seo_title"), desc: fill(T("seo_desc"), { n: N }), h1: T("h1"), intro: fill(T("intro"), { n: N }), kw: T("seo_kw"), faq: general };
