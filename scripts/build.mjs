@@ -25,7 +25,7 @@ const SITE = (process.env.SITE_URL || "https://unlock.1ms.dog").replace(/\/+$/, 
 // list: frame-ancestors must match every ancestor, and when the checkup frames the page, check.1ms.dog sits above an
 // inner frame too (1ms-shell docs/tool-contract.md).
 const EMBED = "https://check.1ms.dog https://web.telegram.org";
-export const REPO = "https://github.com/yt1988/unlock-check";
+export const REPO = "https://github.com/qq6116886/unlock-check";
 const pub = new URL("../public/", import.meta.url), src = new URL("../src/", import.meta.url);
 // language, URL folder, og:locale, name in its own language; the first is the root
 export const LANGS = [["en", "", "en_US", "English"], ["zh-CN", "zh-cn", "zh_CN", "简体中文"], ["zh-TW", "zh-tw", "zh_TW", "繁體中文"],
